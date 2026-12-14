@@ -1,0 +1,10 @@
+name = "topic17"
+version = "1.0.0"
+defaultTargets = ["Sets", "set_tests"]
+
+[[lean_lib]]
+name = "Sets"
+
+[[lean_exe]]
+name = "set_tests"
+root = "Tests"
