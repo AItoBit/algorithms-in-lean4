@@ -1,0 +1,10 @@
+name = "topic23"
+version = "1.0.0"
+defaultTargets = ["TopDown", "top_down_tests"]
+
+[[lean_lib]]
+name = "TopDown"
+
+[[lean_exe]]
+name = "top_down_tests"
+root = "Tests"
