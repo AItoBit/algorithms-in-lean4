@@ -1,0 +1,10 @@
+name = "topic26"
+version = "1.0.0"
+defaultTargets = ["Fractals", "fractal_tests"]
+
+[[lean_lib]]
+name = "Fractals"
+
+[[lean_exe]]
+name = "fractal_tests"
+root = "Tests"
