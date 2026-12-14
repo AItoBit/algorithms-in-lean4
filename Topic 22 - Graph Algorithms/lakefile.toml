@@ -1,0 +1,10 @@
+name = "topic22"
+version = "1.0.0"
+defaultTargets = ["Graphs", "graph_tests"]
+
+[[lean_lib]]
+name = "Graphs"
+
+[[lean_exe]]
+name = "graph_tests"
+root = "Tests"
