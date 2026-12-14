@@ -1,0 +1,10 @@
+name = "topic16"
+version = "1.0.0"
+defaultTargets = ["PriorityQueues", "priority_queue_tests"]
+
+[[lean_lib]]
+name = "PriorityQueues"
+
+[[lean_exe]]
+name = "priority_queue_tests"
+root = "Tests"
