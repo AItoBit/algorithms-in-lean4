@@ -1,0 +1,10 @@
+name = "topic20"
+version = "1.0.0"
+defaultTargets = ["Heaps", "heap_tests"]
+
+[[lean_lib]]
+name = "Heaps"
+
+[[lean_exe]]
+name = "heap_tests"
+root = "Tests"
