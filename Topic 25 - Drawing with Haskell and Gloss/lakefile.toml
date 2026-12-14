@@ -1,0 +1,10 @@
+name = "topic25"
+version = "1.0.0"
+defaultTargets = ["Drawing", "drawing_tests"]
+
+[[lean_lib]]
+name = "Drawing"
+
+[[lean_exe]]
+name = "drawing_tests"
+root = "Tests"
