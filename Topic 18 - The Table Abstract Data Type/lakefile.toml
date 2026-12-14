@@ -1,0 +1,10 @@
+name = "topic18"
+version = "1.0.0"
+defaultTargets = ["Tables", "table_tests"]
+
+[[lean_lib]]
+name = "Tables"
+
+[[lean_exe]]
+name = "table_tests"
+root = "Tests"
