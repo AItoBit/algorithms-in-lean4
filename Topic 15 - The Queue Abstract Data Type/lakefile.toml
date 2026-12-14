@@ -1,0 +1,10 @@
+name = "topic15"
+version = "1.0.0"
+defaultTargets = ["Queues", "queue_tests"]
+
+[[lean_lib]]
+name = "Queues"
+
+[[lean_exe]]
+name = "queue_tests"
+root = "Tests"
