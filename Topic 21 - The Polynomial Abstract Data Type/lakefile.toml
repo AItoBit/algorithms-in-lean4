@@ -1,0 +1,10 @@
+name = "topic21"
+version = "1.0.0"
+defaultTargets = ["Polynomials", "polynomial_tests"]
+
+[[lean_lib]]
+name = "Polynomials"
+
+[[lean_exe]]
+name = "polynomial_tests"
+root = "Tests"
