@@ -1,0 +1,10 @@
+name = "topic24"
+version = "1.0.0"
+defaultTargets = ["DynamicProgramming", "dp_tests"]
+
+[[lean_lib]]
+name = "DynamicProgramming"
+
+[[lean_exe]]
+name = "dp_tests"
+root = "Tests"
