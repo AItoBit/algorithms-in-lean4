@@ -1,0 +1,10 @@
+name = "topic27"
+version = "1.0.0"
+defaultTargets = ["Animations", "animation_tests"]
+
+[[lean_lib]]
+name = "Animations"
+
+[[lean_exe]]
+name = "animation_tests"
+root = "Tests"

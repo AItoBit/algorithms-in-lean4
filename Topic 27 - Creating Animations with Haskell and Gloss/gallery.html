@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion studies · Topic 27</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--page:#10161b;--panel:#192126;--ink:#f4f6f5;--dim:#b3bfc5;--line:#34434b;--mint:#9ae6cc}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{width:min(1480px,94%);margin:clamp(16px,4vh,52px) auto}
+header,footer,.title,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding-bottom:18px;border-bottom:1px solid var(--line)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,3vw,37px);letter-spacing:-.04em;font-weight:600}
+h2{font-size:clamp(21px,2.4vw,27px);font-weight:550;letter-spacing:-.025em}
+.small,output{font:13px/1.5 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.small{color:var(--mint);letter-spacing:.08em;text-transform:uppercase}
+.layout{display:grid;grid-template-columns:clamp(190px,19%,260px) minmax(0,1fr);gap:clamp(18px,3vw,44px);margin:26px 0}
+nav{display:flex;flex-direction:column;gap:6px;align-self:start}
+button{color:var(--ink);background:var(--panel);border:1px solid transparent;cursor:pointer;font:inherit;border-radius:8px;white-space:nowrap;padding:9px 14px}
+button:hover{border-color:var(--mint)}
+nav button{padding:14px 12px;text-align:left;background:transparent}
+nav button span{font:13px ui-monospace,monospace;color:var(--dim);margin-right:12px}
+nav button[aria-pressed=true]{color:var(--mint);background:#19362f}
+nav button[aria-pressed=true] span{color:var(--mint)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+#caption,footer,.meta{color:var(--dim)}
+#caption{margin:6px 0 16px}
+#holder{border-radius:8px;overflow:hidden;background:#080b0f;display:grid;place-items:center;aspect-ratio:1800/820}
+canvas{display:block;width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}
+#holder.square canvas{width:auto;height:100%;aspect-ratio:1/1}
+.controls{margin:16px 0;gap:10px}
+#toggle{background:var(--mint);color:#132723;min-width:81px;font-weight:600}
+output{min-width:75px;text-align:right}
+input{width:100%;min-width:0;accent-color:var(--mint);cursor:pointer}
+footer{padding-top:16px;border-top:1px solid var(--line);font-size:13px;flex-wrap:wrap}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+@media(max-width:850px){
+.layout{display:flex;flex-direction:column;gap:15px;margin-top:15px}
+nav{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(149px,1fr));gap:4px}
+nav button{padding:8px 6px;font-size:13px}
+nav button span{font-size:11px;margin-right:6px}
+}
+@media(max-width:550px){
+.small,output{font-size:11px}
+.meta{font-size:12px}
+.controls{flex-wrap:wrap}
+input{order:-1;flex:0 0 100%}
+output{margin-left:auto}
+#caption{font-size:14px}
+#holder.square{aspect-ratio:1}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Motion studies</h1><span class="small">Lean 4 &nbsp; / &nbsp; Topic 27</span></header>
+<div class="layout">
+<nav id="list" aria-label="Choose an animation"></nav>
+<section>
+<div class="title"><h2 id="title"></h2><span id="dimensions" class="meta"></span></div>
+<p id="caption"></p>
+<div id="holder"><canvas id="canvas" role="img"></canvas></div>
+<div class="controls">
+<button id="toggle" type="button">Pause</button>
+<button id="restart" type="button">Restart</button>
+<input aria-label="Elapsed seconds" type="range" min="0" max="60" step="0.01" value="0" id="time">
+<output for="time" id="clock">0.00 s</output>
+</div>
+</section>
+</div>
+<footer><span>Time in seconds · Angles in degrees · Positive y points up</span>
+<a href="https://jaalonso.github.io/materias/PFconHaskell/temas/tema-27.html">José A. Alonso Jiménez · Lecture notes ↗</a></footer>
+</main>
+<script>
+'use strict';
+const gallery=[
+{title:"Rotating square",summary:"The square turns clockwise at 60° per second.",w:500,h:500,bg:'#0f0',draw:(()=>{function d0(t){}
+function d1(t){ctx.save();ctx.rotate(-((60.000000)*t)*Math.PI/180);box((100.000000),(100.000000),'#000',null);ctx.restore();}
+return d1})()},
+{title:"Moving circle",summary:"The centre crosses the origin at 18 s and leaves the window at 36 s.",w:1800,h:820,bg:'#0f0',draw:(()=>{function d0(t){}
+function d1(t){ctx.save();ctx.translate((((50.000000)*t)+((-1.000000)*(900.000000))),(0.000000));circle((25.000000),'#f00',null);ctx.restore();}
+return d1})()},
+{title:"Changing radius",summary:"The radius follows the absolute value of 800 sin(t / 4).",w:1800,h:820,bg:'#0f0',draw:(()=>{function d0(t){}
+function d1(t){circle(Math.abs(((800.000000)*Math.sin((t/(4.000000))))),null,'#000');}
+return d1})()},
+{title:"Circular orbit",summary:"A point 400 units from the centre completes one orbit every six seconds.",w:1800,h:820,bg:'#0f0',draw:(()=>{function d0(t){}
+function d1(t){ctx.save();ctx.rotate(-((60.000000)*t)*Math.PI/180);ctx.save();ctx.translate((400.000000),(0.000000));circle((10.000000),'#000',null);ctx.restore();ctx.restore();}
+return d1})()},
+{title:"Clock hands",summary:"The minute hand turns 0.1° per second. The second hand turns 6°.",w:1800,h:820,bg:'#0f0',draw:(()=>{function d0(t){}
+function d1(t){circle((250.000000),'#ccc',null);ctx.save();ctx.rotate(-((0.100000)*t)*Math.PI/180);line((0.000000),(250.000000),'#000');ctx.restore();ctx.save();ctx.rotate(-((6.000000)*t)*Math.PI/180);line((0.000000),(250.000000),'#000');ctx.restore();}
+return d1})()},
+{title:"Branching tree",summary:"Seven levels of transparent branches sway over three fixed red bars.",w:1800,h:820,bg:'#00f',draw:(()=>{function d0(t){}
+function d1(t){ctx.save();ctx.translate((0.000000),(150.000000));box((20.000000),(300.000000),'rgba(0,255,0,0.5)','rgb(30%,30%,100%)');ctx.restore();ctx.save();ctx.translate((0.000000),(30.000000));ctx.save();ctx.rotate(-(((200.000000)*Math.sin(t))/(1.000000))*Math.PI/180);ctx.save();ctx.scale((0.900000),(0.900000));d0(t);ctx.restore();ctx.restore();ctx.restore();ctx.save();ctx.translate((0.000000),(70.000000));ctx.save();ctx.rotate(-((-1.000000)*(((200.000000)*Math.sin(t))/(1.000000)))*Math.PI/180);ctx.save();ctx.scale((0.800000),(0.800000));d0(t);ctx.restore();ctx.restore();ctx.restore();}
+function d2(t){ctx.save();ctx.translate((0.000000),(150.000000));box((20.000000),(300.000000),'rgba(0,255,0,0.5)','rgb(30%,30%,100%)');ctx.restore();ctx.save();ctx.translate((0.000000),(30.000000));ctx.save();ctx.rotate(-(((200.000000)*Math.sin(t))/(2.000000))*Math.PI/180);ctx.save();ctx.scale((0.900000),(0.900000));d1(t);ctx.restore();ctx.restore();ctx.restore();ctx.save();ctx.translate((0.000000),(70.000000));ctx.save();ctx.rotate(-((-1.000000)*(((200.000000)*Math.sin(t))/(2.000000)))*Math.PI/180);ctx.save();ctx.scale((0.800000),(0.800000));d1(t);ctx.restore();ctx.restore();ctx.restore();}
+function d3(t){ctx.save();ctx.translate((0.000000),(150.000000));box((20.000000),(300.000000),'rgba(0,255,0,0.5)','rgb(30%,30%,100%)');ctx.restore();ctx.save();ctx.translate((0.000000),(30.000000));ctx.save();ctx.rotate(-(((200.000000)*Math.sin(t))/(3.000000))*Math.PI/180);ctx.save();ctx.scale((0.900000),(0.900000));d2(t);ctx.restore();ctx.restore();ctx.restore();ctx.save();ctx.translate((0.000000),(70.000000));ctx.save();ctx.rotate(-((-1.000000)*(((200.000000)*Math.sin(t))/(3.000000)))*Math.PI/180);ctx.save();ctx.scale((0.800000),(0.800000));d2(t);ctx.restore();ctx.restore();ctx.restore();}
+function d4(t){ctx.save();ctx.translate((0.000000),(150.000000));box((20.000000),(300.000000),'rgba(0,255,0,0.5)','rgb(30%,30%,100%)');ctx.restore();ctx.save();ctx.translate((0.000000),(30.000000));ctx.save();ctx.rotate(-(((200.000000)*Math.sin(t))/(4.000000))*Math.PI/180);ctx.save();ctx.scale((0.900000),(0.900000));d3(t);ctx.restore();ctx.restore();ctx.restore();ctx.save();ctx.translate((0.000000),(70.000000));ctx.save();ctx.rotate(-((-1.000000)*(((200.000000)*Math.sin(t))/(4.000000)))*Math.PI/180);ctx.save();ctx.scale((0.800000),(0.800000));d3(t);ctx.restore();ctx.restore();ctx.restore();}
+function d5(t){ctx.save();ctx.translate((0.000000),(150.000000));box((20.000000),(300.000000),'rgba(0,255,0,0.5)','rgb(30%,30%,100%)');ctx.restore();ctx.save();ctx.translate((0.000000),(30.000000));ctx.save();ctx.rotate(-(((200.000000)*Math.sin(t))/(5.000000))*Math.PI/180);ctx.save();ctx.scale((0.900000),(0.900000));d4(t);ctx.restore();ctx.restore();ctx.restore();ctx.save();ctx.translate((0.000000),(70.000000));ctx.save();ctx.rotate(-((-1.000000)*(((200.000000)*Math.sin(t))/(5.000000)))*Math.PI/180);ctx.save();ctx.scale((0.800000),(0.800000));d4(t);ctx.restore();ctx.restore();ctx.restore();}
+function d6(t){ctx.save();ctx.translate((0.000000),(150.000000));box((20.000000),(300.000000),'rgba(0,255,0,0.5)','rgb(30%,30%,100%)');ctx.restore();ctx.save();ctx.translate((0.000000),(30.000000));ctx.save();ctx.rotate(-(((200.000000)*Math.sin(t))/(6.000000))*Math.PI/180);ctx.save();ctx.scale((0.900000),(0.900000));d5(t);ctx.restore();ctx.restore();ctx.restore();ctx.save();ctx.translate((0.000000),(70.000000));ctx.save();ctx.rotate(-((-1.000000)*(((200.000000)*Math.sin(t))/(6.000000)))*Math.PI/180);ctx.save();ctx.scale((0.800000),(0.800000));d5(t);ctx.restore();ctx.restore();ctx.restore();}
+function d7(t){ctx.save();ctx.translate((0.000000),(150.000000));box((20.000000),(300.000000),'rgba(0,255,0,0.5)','rgb(30%,30%,100%)');ctx.restore();ctx.save();ctx.translate((0.000000),(30.000000));ctx.save();ctx.rotate(-(((200.000000)*Math.sin(t))/(7.000000))*Math.PI/180);ctx.save();ctx.scale((0.900000),(0.900000));d6(t);ctx.restore();ctx.restore();ctx.restore();ctx.save();ctx.translate((0.000000),(70.000000));ctx.save();ctx.rotate(-((-1.000000)*(((200.000000)*Math.sin(t))/(7.000000)))*Math.PI/180);ctx.save();ctx.scale((0.800000),(0.800000));d6(t);ctx.restore();ctx.restore();ctx.restore();}
+function d8(t){ctx.save();ctx.translate((0.000000),(150.000000));box((400.000000),(100.000000),'#f00','#fff');ctx.restore();box((400.000000),(100.000000),'#f00','#fff');ctx.save();ctx.translate((0.000000),((-1.000000)*(150.000000)));box((400.000000),(100.000000),'#f00','#fff');ctx.restore();ctx.save();ctx.translate((0.000000),((-1.000000)*(150.000000)));d7(t);ctx.restore();}
+return d8})()},
+{title:"Clock fractal",summary:"Five levels of three-way symmetry produce 363 circles rotating at alternating speeds.",w:1800,h:820,bg:'#000',draw:(()=>{function d0(t){}
+function d1(t){line((0.000000),((1.000000)/Math.sin((Math.PI/(3.000000)))),'#fff');line((1.000000),((-1.000000)*(((1.000000)/Math.sin((Math.PI/(3.000000))))*Math.cos((Math.PI/(3.000000))))),'#fff');line(((-1.000000)*(1.000000)),((-1.000000)*(((1.000000)/Math.sin((Math.PI/(3.000000))))*Math.cos((Math.PI/(3.000000))))),'#fff');ctx.save();ctx.translate((0.000000),((1.000000)/Math.sin((Math.PI/(3.000000)))));ctx.save();ctx.rotate(-((((-1.000000)*(50.000000))*t)*Math.log((2.000000)))*Math.PI/180);circle((1.000000),null,'#fff');ctx.save();ctx.scale((((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)),(((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)));d0(t);ctx.restore();ctx.restore();ctx.restore();ctx.save();ctx.translate((1.000000),((-1.000000)*(((1.000000)/Math.sin((Math.PI/(3.000000))))*Math.cos((Math.PI/(3.000000))))));ctx.save();ctx.rotate(-((-1.000000)*((((-1.000000)*(50.000000))*t)*Math.log((2.000000))))*Math.PI/180);circle((1.000000),null,'#fff');ctx.save();ctx.scale((((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)),(((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)));d0(t);ctx.restore();ctx.restore();ctx.restore();ctx.save();ctx.translate(((-1.000000)*(1.000000)),((-1.000000)*(((1.000000)/Math.sin((Math.PI/(3.000000))))*Math.cos((Math.PI/(3.000000))))));ctx.save();ctx.rotate(-((((-1.000000)*(50.000000))*t)*Math.log((2.000000)))*Math.PI/180);circle((1.000000),null,'#fff');ctx.save();ctx.scale((((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)),(((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)));d0(t);ctx.restore();ctx.restore();ctx.restore();}
+function d2(t){line((0.000000),((1.000000)/Math.sin((Math.PI/(3.000000)))),'#fff');line((1.000000),((-1.000000)*(((1.000000)/Math.sin((Math.PI/(3.000000))))*Math.cos((Math.PI/(3.000000))))),'#fff');line(((-1.000000)*(1.000000)),((-1.000000)*(((1.000000)/Math.sin((Math.PI/(3.000000))))*Math.cos((Math.PI/(3.000000))))),'#fff');ctx.save();ctx.translate((0.000000),((1.000000)/Math.sin((Math.PI/(3.000000)))));ctx.save();ctx.rotate(-(((50.000000)*t)*Math.log((3.000000)))*Math.PI/180);circle((1.000000),null,'#fff');ctx.save();ctx.scale((((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)),(((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)));d1(t);ctx.restore();ctx.restore();ctx.restore();ctx.save();ctx.translate((1.000000),((-1.000000)*(((1.000000)/Math.sin((Math.PI/(3.000000))))*Math.cos((Math.PI/(3.000000))))));ctx.save();ctx.rotate(-((-1.000000)*(((50.000000)*t)*Math.log((3.000000))))*Math.PI/180);circle((1.000000),null,'#fff');ctx.save();ctx.scale((((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)),(((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)));d1(t);ctx.restore();ctx.restore();ctx.restore();ctx.save();ctx.translate(((-1.000000)*(1.000000)),((-1.000000)*(((1.000000)/Math.sin((Math.PI/(3.000000))))*Math.cos((Math.PI/(3.000000))))));ctx.save();ctx.rotate(-(((50.000000)*t)*Math.log((3.000000)))*Math.PI/180);circle((1.000000),null,'#fff');ctx.save();ctx.scale((((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)),(((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)));d1(t);ctx.restore();ctx.restore();ctx.restore();}
+function d3(t){line((0.000000),((1.000000)/Math.sin((Math.PI/(3.000000)))),'#fff');line((1.000000),((-1.000000)*(((1.000000)/Math.sin((Math.PI/(3.000000))))*Math.cos((Math.PI/(3.000000))))),'#fff');line(((-1.000000)*(1.000000)),((-1.000000)*(((1.000000)/Math.sin((Math.PI/(3.000000))))*Math.cos((Math.PI/(3.000000))))),'#fff');ctx.save();ctx.translate((0.000000),((1.000000)/Math.sin((Math.PI/(3.000000)))));ctx.save();ctx.rotate(-((((-1.000000)*(50.000000))*t)*Math.log((4.000000)))*Math.PI/180);circle((1.000000),null,'#fff');ctx.save();ctx.scale((((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)),(((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)));d2(t);ctx.restore();ctx.save();ctx.translate((-0.150000),(1.000000));ctx.save();ctx.scale((0.001000),(0.001000));stamp(t);ctx.restore();ctx.restore();ctx.restore();ctx.restore();ctx.save();ctx.translate((1.000000),((-1.000000)*(((1.000000)/Math.sin((Math.PI/(3.000000))))*Math.cos((Math.PI/(3.000000))))));ctx.save();ctx.rotate(-((-1.000000)*((((-1.000000)*(50.000000))*t)*Math.log((4.000000))))*Math.PI/180);circle((1.000000),null,'#fff');ctx.save();ctx.scale((((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)),(((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)));d2(t);ctx.restore();ctx.save();ctx.translate((-0.150000),(1.000000));ctx.save();ctx.scale((0.001000),(0.001000));stamp(t);ctx.restore();ctx.restore();ctx.restore();ctx.restore();ctx.save();ctx.translate(((-1.000000)*(1.000000)),((-1.000000)*(((1.000000)/Math.sin((Math.PI/(3.000000))))*Math.cos((Math.PI/(3.000000))))));ctx.save();ctx.rotate(-((((-1.000000)*(50.000000))*t)*Math.log((4.000000)))*Math.PI/180);circle((1.000000),null,'#fff');ctx.save();ctx.scale((((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)),(((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)));d2(t);ctx.restore();ctx.save();ctx.translate((-0.150000),(1.000000));ctx.save();ctx.scale((0.001000),(0.001000));stamp(t);ctx.restore();ctx.restore();ctx.restore();ctx.restore();}
+function d4(t){line((0.000000),((1.000000)/Math.sin((Math.PI/(3.000000)))),'#fff');line((1.000000),((-1.000000)*(((1.000000)/Math.sin((Math.PI/(3.000000))))*Math.cos((Math.PI/(3.000000))))),'#fff');line(((-1.000000)*(1.000000)),((-1.000000)*(((1.000000)/Math.sin((Math.PI/(3.000000))))*Math.cos((Math.PI/(3.000000))))),'#fff');ctx.save();ctx.translate((0.000000),((1.000000)/Math.sin((Math.PI/(3.000000)))));ctx.save();ctx.rotate(-(((50.000000)*t)*Math.log((5.000000)))*Math.PI/180);circle((1.000000),null,'#fff');ctx.save();ctx.scale((((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)),(((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)));d3(t);ctx.restore();ctx.save();ctx.translate((-0.150000),(1.000000));ctx.save();ctx.scale((0.001000),(0.001000));stamp(t);ctx.restore();ctx.restore();ctx.restore();ctx.restore();ctx.save();ctx.translate((1.000000),((-1.000000)*(((1.000000)/Math.sin((Math.PI/(3.000000))))*Math.cos((Math.PI/(3.000000))))));ctx.save();ctx.rotate(-((-1.000000)*(((50.000000)*t)*Math.log((5.000000))))*Math.PI/180);circle((1.000000),null,'#fff');ctx.save();ctx.scale((((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)),(((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)));d3(t);ctx.restore();ctx.save();ctx.translate((-0.150000),(1.000000));ctx.save();ctx.scale((0.001000),(0.001000));stamp(t);ctx.restore();ctx.restore();ctx.restore();ctx.restore();ctx.save();ctx.translate(((-1.000000)*(1.000000)),((-1.000000)*(((1.000000)/Math.sin((Math.PI/(3.000000))))*Math.cos((Math.PI/(3.000000))))));ctx.save();ctx.rotate(-(((50.000000)*t)*Math.log((5.000000)))*Math.PI/180);circle((1.000000),null,'#fff');ctx.save();ctx.scale((((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)),(((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)));d3(t);ctx.restore();ctx.save();ctx.translate((-0.150000),(1.000000));ctx.save();ctx.scale((0.001000),(0.001000));stamp(t);ctx.restore();ctx.restore();ctx.restore();ctx.restore();}
+function d5(t){line((0.000000),((1.000000)/Math.sin((Math.PI/(3.000000)))),'#fff');line((1.000000),((-1.000000)*(((1.000000)/Math.sin((Math.PI/(3.000000))))*Math.cos((Math.PI/(3.000000))))),'#fff');line(((-1.000000)*(1.000000)),((-1.000000)*(((1.000000)/Math.sin((Math.PI/(3.000000))))*Math.cos((Math.PI/(3.000000))))),'#fff');ctx.save();ctx.translate((0.000000),((1.000000)/Math.sin((Math.PI/(3.000000)))));ctx.save();ctx.rotate(-((((-1.000000)*(50.000000))*t)*Math.log((6.000000)))*Math.PI/180);circle((1.000000),null,'#fff');ctx.save();ctx.scale((((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)),(((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)));d4(t);ctx.restore();ctx.save();ctx.translate((-0.150000),(1.000000));ctx.save();ctx.scale((0.001000),(0.001000));stamp(t);ctx.restore();ctx.restore();ctx.restore();ctx.restore();ctx.save();ctx.translate((1.000000),((-1.000000)*(((1.000000)/Math.sin((Math.PI/(3.000000))))*Math.cos((Math.PI/(3.000000))))));ctx.save();ctx.rotate(-((-1.000000)*((((-1.000000)*(50.000000))*t)*Math.log((6.000000))))*Math.PI/180);circle((1.000000),null,'#fff');ctx.save();ctx.scale((((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)),(((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)));d4(t);ctx.restore();ctx.save();ctx.translate((-0.150000),(1.000000));ctx.save();ctx.scale((0.001000),(0.001000));stamp(t);ctx.restore();ctx.restore();ctx.restore();ctx.restore();ctx.save();ctx.translate(((-1.000000)*(1.000000)),((-1.000000)*(((1.000000)/Math.sin((Math.PI/(3.000000))))*Math.cos((Math.PI/(3.000000))))));ctx.save();ctx.rotate(-((((-1.000000)*(50.000000))*t)*Math.log((6.000000)))*Math.PI/180);circle((1.000000),null,'#fff');ctx.save();ctx.scale((((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)),(((1.000000)/Math.sin((Math.PI/(3.000000))))/(2.500000)));d4(t);ctx.restore();ctx.save();ctx.translate((-0.150000),(1.000000));ctx.save();ctx.scale((0.001000),(0.001000));stamp(t);ctx.restore();ctx.restore();ctx.restore();ctx.restore();}
+function d6(t){ctx.save();ctx.scale((110.000000),(110.000000));ctx.save();ctx.rotate(-((t*(2.000000))*Math.PI)*Math.PI/180);d5(t);ctx.restore();ctx.restore();}
+return d6})()}
+];
+const byId=id=>document.getElementById(id);
+const canvas=byId('canvas'),ctx=canvas.getContext('2d',{alpha:false});
+const slider=byId('time'),toggle=byId('toggle'),timer=byId('clock');
+function paint(fill,edge){
+  if(fill){ctx.fillStyle=fill;ctx.fill()}
+  if(edge){
+    const m=ctx.getTransform();
+    ctx.lineWidth=1.5/Math.hypot(m.a,m.b);
+    ctx.strokeStyle=edge;ctx.stroke()
+  }
+}
+function box(w,h,fill,edge){ctx.beginPath();ctx.rect(-w/2,-h/2,w,h);paint(fill,edge)}
+function circle(r,fill,edge){ctx.beginPath();ctx.arc(0,0,r,0,2*Math.PI);paint(fill,edge)}
+function line(x,y,edge){ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(x,y);paint(null,edge)}
+function stamp(t){
+  ctx.save();ctx.scale(1,-1);ctx.fillStyle='#0ff';ctx.font='120px monospace';
+  ctx.fillText(t.toFixed(2),0,0);ctx.restore()
+}
+let selected,elapsed=0,previous=performance.now(),playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const buttons=gallery.map((s,i)=>{
+  const b=document.createElement('button'),n=document.createElement('span');
+  b.type='button';n.textContent=String(i+1).padStart(2,'0');
+  b.append(n,s.title);b.addEventListener('click',()=>select(i));byId('list').append(b);return b
+});
+function render(){
+  const s=gallery[selected];
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=s.bg;ctx.fillRect(0,0,s.w,s.h);
+  ctx.setTransform(1,0,0,-1,s.w/2,s.h/2);
+  s.draw(elapsed);
+  if(elapsed>Number(slider.max)) slider.max=String(60*Math.ceil(elapsed/60));
+  slider.value=String(elapsed);timer.value=elapsed.toFixed(2)+' s';
+  toggle.textContent=playing?'Pause':'Play'
+}
+function select(i){
+  selected=i;elapsed=0;previous=performance.now();slider.max='60';
+  const s=gallery[i];
+  canvas.width=s.w;canvas.height=s.h;
+  byId('holder').classList.toggle('square',s.w===s.h);
+  byId('title').textContent=s.title;byId('caption').textContent=s.summary;
+  byId('dimensions').textContent=s.w+' × '+s.h;
+  canvas.setAttribute('aria-label',s.title+'. '+s.summary);
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  render()
+}
+function tick(now){
+  if(playing&&!document.hidden){elapsed+=Math.max(0,now-previous)/1000;render()}
+  previous=now;requestAnimationFrame(tick)
+}
+toggle.onclick=()=>{playing=!playing;previous=performance.now();render()};
+byId('restart').onclick=()=>select(selected);
+slider.oninput=()=>{playing=false;elapsed=Number(slider.value);render()};
+document.addEventListener('visibilitychange',()=>{previous=performance.now()});
+select(6);requestAnimationFrame(tick);
+</script>
+</body>
+</html>
