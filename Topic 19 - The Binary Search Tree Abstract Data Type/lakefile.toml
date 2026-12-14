@@ -1,0 +1,10 @@
+name = "topic19"
+version = "1.0.0"
+defaultTargets = ["SearchTrees", "tree_tests"]
+
+[[lean_lib]]
+name = "SearchTrees"
+
+[[lean_exe]]
+name = "tree_tests"
+root = "Tests"
