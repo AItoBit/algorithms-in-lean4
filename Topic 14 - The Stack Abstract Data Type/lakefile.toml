@@ -1,0 +1,10 @@
+name = "topic14"
+version = "1.0.0"
+defaultTargets = ["Stacks", "stack_tests"]
+
+[[lean_lib]]
+name = "Stacks"
+
+[[lean_exe]]
+name = "stack_tests"
+root = "Tests"
