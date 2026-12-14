@@ -1,0 +1,10 @@
+name = "topic28"
+version = "1.0.0"
+defaultTargets = ["Complexity", "complexity_tests"]
+
+[[lean_lib]]
+name = "Complexity"
+
+[[lean_exe]]
+name = "complexity_tests"
+root = "Tests"
